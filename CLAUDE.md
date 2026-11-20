@@ -82,6 +82,8 @@ TypeScript も lint も無いので、検証はビルドと実表示。**`out/` 
 - **ヒーローや写真が空白のまま残る（2026-11-06）**: フレームが極端に少ないと、GSAP 既定の `lagSmoothing` が経過時間を切り詰めて開始アニメが終わらない（Browser pane 非表示時に 12 秒以上真っ黒）。`gsap.ticker.lagSmoothing(0)` で実時間どおりに終わらせる。これを外さない
 - **Next.js の脆弱性（2026-11-06）**: 16.2.1 と 16.2.12 は `npm audit` で critical。16.4.5 で 0 件。Vercel に上げる前に `npm audit --omit=dev` を確認する
 - **表示確認は `tools/cdp-probe.mjs` で行う（2026-11-20）**: Browser pane が非表示だと rAF が止まり、スクロールで出す要素が「隠れたまま」に見える。ヘッドレス Chrome の `--virtual-time-budget` や iframe 経由の撮影でも同じ誤判定が出る（実際は正常）。`CDP_PROFILE=<作業用フォルダ> node tools/cdp-probe.mjs <URL> <幅> <高さ> '<評価するJS>' [スクショ保存先]` は実時間で動かすので正しく測れる。幅375を渡せばスマホ表示も撮れる。スクロールは少しずつ進めてから判定する
+- **`/work/#debut` のような #付きリンクで「This page couldn't load」になる（2026-11-20）**: ScrollTrigger に `once: true` を付けると、ページ途中から開いたとき（すでに通過済み）にトリガーが生成中に自分を消し、次のトリガーの `refresh` が `Cannot read properties of undefined (reading 'end')` で落ちてページごと消える。上から順にスクロールする確認では出ない。**`once: true` は使わない**（既定の `toggleActions` が play のみなので、付けなくても1回しか再生されない）。確認は `/work/#debut` `/recruit/#faq` を直接開いて行う
+- **ローカルの確認で古い JS が使われる（2026-11-20）**: `out/` を `python http.server` で配信すると、チャンクのファイル名が同じまま中身だけ変わることがあり、同じ `CDP_PROFILE` を使い回すと Chrome が古い JS をキャッシュから読む。直したのに直っていないように見えた。**JS を変えたあとの確認は、新しい `CDP_PROFILE` フォルダで行う**。ページの例外は `CDP_LOG=1` を付けると表示される
 - **ページの下のほうで背景の光が消える（2026-11-20）**: 光の位置に `scrollY × 係数` をそのまま足したため、長いページの下部（scrollY 5000px 付近）で光が 1000px 以上ずれて画面の外へ出ていた。ページ上部でしか確認しておらず気づかなかった。`Backdrop.js` でスクロール量を `sin` の波に直し、どこでも画面内で揺れるだけにした。**固定背景をスクロール連動させるときは、ページ最下部でも確認する**
 - **求人原文を curl で取れない（2026-11-06）**: 女の転職type は curl だと 403。要約ツールも本文を落とす。ブラウザで開いて `document.body.innerText` を読む
 

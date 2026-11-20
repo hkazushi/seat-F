@@ -69,7 +69,7 @@ export default function Motion() {
           clipPath: 'inset(0 100% 0 0)',
           duration: 0.9,
           ease: 'power3.inOut',
-          scrollTrigger: { trigger: el, start: 'top 82%', once: true },
+          scrollTrigger: { trigger: el, start: 'top 82%' },
         });
       });
 
@@ -84,7 +84,7 @@ export default function Motion() {
 
       // セクション見出し: 下からせり上げ、線はペンで引くように描く
       gsap.utils.toArray('.sh').forEach((sh) => {
-        const tl = gsap.timeline({ scrollTrigger: { trigger: sh, start: 'top 86%', once: true } });
+        const tl = gsap.timeline({ scrollTrigger: { trigger: sh, start: 'top 86%' } });
         tl.from(sh.querySelectorAll('.sh-en, h2, .sh-lead'), { y: 26, opacity: 0, duration: 0.65, ease: 'power3.out', stagger: 0.08 });
         const path = sh.querySelector('.sh-stroke path');
         if (path) {
@@ -99,28 +99,36 @@ export default function Motion() {
       gsap.set(items, { y: 34, opacity: 0 });
       ScrollTrigger.batch(items, {
         start: 'top 90%',
-        once: true,
         onEnter: (els) => gsap.to(els, { y: 0, opacity: 1, duration: 0.65, ease: 'power3.out', stagger: 0.08, overwrite: true, clearProps: 'transform,opacity' }),
       });
 
-      // 吹き出し: ぽんっと弾んで出る。出たあとの揺れは CSS（.is-in）に任せる
+      // 吹き出し: ぽんっと弾んで出る。出たあとの揺れは CSS（.is-in）に任せる。
+      // ScrollTrigger.batch を2つ重ねると、#付きのURLで途中から開いたときに refresh が落ちるので、
+      // ここは IntersectionObserver で画面に入ったことを見る
       const pops = gsap.utils.toArray('.fit-bubbles > li, .faq-q');
-      gsap.set(pops, { scale: 0.3, opacity: 0 });
-      ScrollTrigger.batch(pops, {
-        start: 'top 88%',
-        once: true,
-        onEnter: (els) =>
-          gsap.to(els, {
-            scale: 1,
-            opacity: 1,
-            duration: 0.7,
-            ease: 'back.out(2.4)',
-            stagger: 0.11,
-            overwrite: true,
-            clearProps: 'transform,opacity',
-            onComplete: () => els.forEach((el) => el.classList.add('is-in')),
-          }),
-      });
+      if (pops.length) {
+        gsap.set(pops, { scale: 0.3, opacity: 0 });
+        const io = new IntersectionObserver(
+          (entries) => {
+            const els = entries.filter((e) => e.isIntersecting).map((e) => e.target);
+            if (!els.length) return;
+            els.forEach((el) => io.unobserve(el));
+            gsap.to(els, {
+              scale: 1,
+              opacity: 1,
+              duration: 0.7,
+              ease: 'back.out(2.4)',
+              stagger: 0.11,
+              overwrite: true,
+              clearProps: 'transform,opacity',
+              onComplete: () => els.forEach((el) => el.classList.add('is-in')),
+            });
+          },
+          { rootMargin: '0px 0px -10% 0px' },
+        );
+        pops.forEach((el) => io.observe(el));
+        restore.push(() => io.disconnect());
+      }
 
       // 数字: 0 から数え上げる（先頭が整数のものだけ）
       gsap.utils.toArray('.num-figure, .num-list dd, .stat-value, .goals dd, .compare-row p, .stages-total b').forEach((el) => {
@@ -136,7 +144,7 @@ export default function Motion() {
           v: end,
           duration: 1.3,
           ease: 'power2.out',
-          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+          scrollTrigger: { trigger: el, start: 'top 88%' },
           onStart: () => {
             node.textContent = '0';
           },
@@ -156,7 +164,7 @@ export default function Motion() {
           opacity: 0,
           duration: 0.9,
           ease: 'power3.out',
-          scrollTrigger: { trigger: band, start: 'top 75%', once: true },
+          scrollTrigger: { trigger: band, start: 'top 75%' },
         });
       });
     });
