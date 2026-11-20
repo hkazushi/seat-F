@@ -1,12 +1,15 @@
-import { Anton, Dela_Gothic_One, Zen_Kaku_Gothic_New } from 'next/font/google';
+import { Anton, Dela_Gothic_One, RocknRoll_One, Zen_Kaku_Gothic_New } from 'next/font/google';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Motion from './components/Motion';
+import Backdrop from './components/Backdrop';
 import './globals.css';
 
 const anton = Anton({ weight: '400', subsets: ['latin'], variable: '--font-en', display: 'swap' });
 const dela = Dela_Gothic_One({ weight: '400', subsets: ['latin'], variable: '--font-display', display: 'swap', preload: false });
 const zen = Zen_Kaku_Gothic_New({ weight: ['400', '700', '900'], subsets: ['latin'], variable: '--font-body', display: 'swap', preload: false });
+// 吹き出しの中だけに使う、漫画の書き文字に近いフォント
+const pop = RocknRoll_One({ weight: '400', subsets: ['latin'], variable: '--font-pop', display: 'swap', preload: false });
 
 export const metadata = {
   metadataBase: new URL('https://www.ctof.co.jp'),
@@ -19,8 +22,9 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="ja" className={`${anton.variable} ${dela.variable} ${zen.variable}`}>
+    <html lang="ja" className={`${anton.variable} ${dela.variable} ${zen.variable} ${pop.variable}`}>
       <body>
+        <Backdrop />
         <Header />
         <Motion />
         <main>{children}</main>

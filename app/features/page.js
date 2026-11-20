@@ -1,5 +1,5 @@
 import { EntryBand, PageHead, PageNext, Photo, SectionHead } from '../components/Parts';
-import { FEATURES, HONEST, VOICES } from '../lib/content';
+import { FEATURES, VOICES } from '../lib/content';
 
 export const metadata = { title: '特徴・強み' };
 
@@ -24,20 +24,8 @@ export default function Features() {
         ))}
       </section>
 
-      <section className="sec sec-ink">
-        <SectionHead en="HONESTLY" title="入社前に、知っておいてほしいこと。" lead="良いことばかり書く求人は、やめました。" invert />
-        <ul className="honest">
-          {HONEST.map((h) => (
-            <li key={h.title}>
-              <h3>{h.title}</h3>
-              <p>{h.body}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       <section className="sec">
-        <SectionHead en="VOICES" title="先輩が感じた、シートエフの魅力" />
+        <SectionHead line en="VOICES" title="先輩が感じた、シートエフの魅力" />
         <ul className="voices">
           {VOICES.map((v) => (
             <li key={v.title}>

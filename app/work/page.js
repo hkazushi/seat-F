@@ -1,7 +1,9 @@
-import { EntryBand, Go, PageHead, PageNext, Photo, SectionHead, Zebra } from '../components/Parts';
-import { CAREERS, FITS, MARKETER_PROJECTS, MARKETER_STEPS, PROJECTS, STAGES } from '../lib/content';
+import { EntryBand, Go, Icon, PageHead, PageNext, Photo, SectionHead, Zebra } from '../components/Parts';
+import { CAREERS, DEBUTS, FITS, FOLLOW, MARKETER_PROJECTS, MARKETER_STEPS, PROJECTS, SCHOOL, SCHOOL_STEPS, STAGES, VIDEO_COURSE } from '../lib/content';
 
 export const metadata = { title: '仕事と研修' };
+
+const PHASE_ICONS = ['player', 'shapes', 'images', 'camera'];
 
 export default function Work() {
   return (
@@ -11,6 +13,8 @@ export default function Work() {
       <nav className="subnav" aria-label="ページ内">
         <a href="#creator">動画編集・Webデザイナー</a>
         <a href="#marketer">Webデザイナー・マーケター</a>
+        <a href="#school">研修カリキュラム</a>
+        <a href="#debut">デビュー実績</a>
         <a href="#career">キャリア</a>
       </nav>
 
@@ -20,12 +24,15 @@ export default function Work() {
           <article key={s.no} className="step">
             <p className="stage-no">{s.no}</p>
             <div>
-              <h3>{s.title}</h3>
+              <h3>
+                <Icon name={s.icon} size={60} />
+                {s.title}
+              </h3>
               <p>{s.body}</p>
               {s.tools && (
                 <ul>
-                  {s.tools.map((t) => (
-                    <li key={t}>{t}</li>
+                  {s.tools.map((x) => (
+                    <li key={x}>{x}</li>
                   ))}
                 </ul>
               )}
@@ -75,6 +82,93 @@ export default function Work() {
         </ul>
       </section>
 
+      <section className="sec" id="school">
+        <SectionHead en="IT SCHOOL" title="ITスクール ロードマップ" lead={`提携企業の独自カリキュラムで、基本から応用まで学びます。全${SCHOOL.chapters}章を4ステップで、合計${SCHOOL.hours}時間。`} />
+        {SCHOOL_STEPS.map((s) => (
+          <article key={s.no} className="step">
+            <p className="stage-no">{s.no}</p>
+            <div>
+              <h3>
+                <Icon name={s.icon} size={60} />
+                {s.title}
+                <small>{s.hours}時間</small>
+              </h3>
+              <p>{s.body}</p>
+              <p className="step-chapters">{s.chapters.join('／')}</p>
+              <ul>
+                {s.tools.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
+        <p className="data-note">{SCHOOL.note}</p>
+      </section>
+
+      <section className="sec sec-gray" id="video">
+        <SectionHead en="VIDEO CREATOR" title="動画クリエイターコース" lead={VIDEO_COURSE.lead} />
+        {VIDEO_COURSE.phases.map((p, i) => (
+          <article key={p.no} className="step">
+            <p className="stage-no">{i}</p>
+            <div>
+              <h3>
+                <Icon name={PHASE_ICONS[i]} size={60} />
+                {p.title}
+              </h3>
+              <p>{p.body}</p>
+              <p className="step-chapters">MISSION：{p.mission}</p>
+            </div>
+          </article>
+        ))}
+        <p className="data-note">{VIDEO_COURSE.note}</p>
+      </section>
+
+      <section className="sec">
+        <SectionHead en="SUPPORT" title="ひとりで悩ませない、フォロー体制。" />
+        <div className="ws">
+          {FOLLOW.map((f) => (
+            <article key={f.title}>
+              <Icon name={f.icon} size={92} />
+              <h3>{f.title}</h3>
+              <p>{f.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="sec sec-accent" id="debut">
+        <SectionHead en="DEBUT" title="研修を終えて、デビューした先輩たち。" />
+        <div className="debuts">
+          {DEBUTS.map((d) => (
+            <article className="debut" key={d.initial}>
+              <p className="debut-initial">
+                {d.initial}
+                <small>さん／{d.joined}</small>
+              </p>
+              <h3>{d.title}</h3>
+              <dl className="spec spec-tight">
+                <div>
+                  <dt>デビューまで</dt>
+                  <dd>{d.before}</dd>
+                </div>
+                <div>
+                  <dt>習得スキル</dt>
+                  <dd>{d.skills.join(' / ')}</dd>
+                </div>
+                <div>
+                  <dt>デビュー後</dt>
+                  <dd>
+                    <b>{d.now}</b>
+                  </dd>
+                </div>
+              </dl>
+              <p>{d.goal}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section className="split sec" id="career">
         <Photo src="/img/jobchange.jpg" />
         <div>
@@ -90,7 +184,7 @@ export default function Work() {
 
       <section className="sec sec-accent">
         <SectionHead en="WANTED" title="きっかけは、それで十分。" lead="「デザインを仕事にしてみたい」「動画編集に興味がある」。今のスキルより、これからの成長意欲を見ています。" />
-        <ul className="big-list big-list-sm">
+        <ul className="fit-bubbles">
           {FITS.map((f) => (
             <li key={f}>{f}</li>
           ))}

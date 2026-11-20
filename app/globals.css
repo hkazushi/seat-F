@@ -2130,3 +2130,1945 @@ mark {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* =====================================================================
+   2026-11-20 ポップ調整
+   大枠とレイアウトは変えず、色・文字サイズ・線・イラストだけを足す。
+   ===================================================================== */
+:root {
+  --tint: #e6f6f7;
+  --tint-line: #b5d9dd;
+  --accent-d: #007f8a;
+  --sun: #ffd84a;
+  --coral: #ff7b5a;
+}
+
+body {
+  font-size: 17px;
+}
+
+/* 文節の途中で折り返さない（PCでもスマホでも不自然な改行を出さない） */
+p,
+li,
+dt,
+dd {
+  word-break: auto-phrase;
+  line-break: strict;
+  text-wrap: pretty;
+}
+
+/* --- イラスト --- */
+.ic {
+  flex-shrink: 0;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ic .a {
+  fill: var(--accent);
+}
+
+.ic .b {
+  fill: var(--sun);
+}
+
+.ic .c {
+  fill: var(--coral);
+}
+
+.ic .w {
+  fill: #fff;
+}
+
+/* --- 見出しの下に線 --- */
+.sh h2::after {
+  content: '';
+  display: block;
+  width: 72px;
+  height: 6px;
+  margin-top: 16px;
+  background: var(--accent);
+}
+
+.sec-accent .sh h2::after,
+.goals .sh h2::after {
+  background: var(--ink);
+}
+
+mark {
+  background: linear-gradient(transparent 55%, var(--sun) 55%);
+  font-size: 1.1em;
+}
+
+/* --- 黒ベタの面を明るく --- */
+.sec-ink,
+.stages,
+.ppl,
+.ph,
+.pp {
+  background: var(--tint);
+  color: var(--ink);
+}
+
+.sh-invert .sh-en,
+.stages-head p,
+.ph-en,
+.pp-initial {
+  color: var(--accent-d);
+}
+
+.sec-ink .compare article,
+.sec-ink .flow li,
+.sec-ink .hours li,
+.step-invert,
+.step-invert:last-of-type,
+.stage,
+.stage-end,
+.ppl-list,
+.ppl-item {
+  border-color: var(--tint-line);
+}
+
+.sec-ink .big-list,
+.sec-ink .big-list li {
+  border-color: var(--tint-line);
+}
+
+.compare-row p {
+  color: #8fa9ae;
+}
+
+.compare-row small {
+  color: var(--ink);
+}
+
+.compare-row .compare-ours,
+.hours b,
+.flow-no,
+.stage-no,
+.step-invert .stage-no,
+.stage ul {
+  color: var(--accent-d);
+}
+
+.sec-ink .go-white {
+  box-shadow: none;
+}
+
+.num-list {
+  background: var(--tint);
+  color: var(--ink);
+}
+
+.num-list > div {
+  border-bottom-color: var(--tint-line);
+}
+
+.num-list dd {
+  color: var(--accent-d);
+}
+
+.num-list small {
+  color: var(--ink);
+}
+
+.ppl-item:hover {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.zebra {
+  background-image: repeating-linear-gradient(90deg, var(--accent) 0 48px, var(--paper) 48px 96px);
+  border-block: 0;
+}
+
+.band {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.band h2 span {
+  color: #fff;
+}
+
+.band h2 + p {
+  padding: 0;
+  background: none;
+}
+
+.band .go-accent {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.band .go-white {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+/* --- 文字を少し大きく、強調する数字はさらに大きく --- */
+.stmt-body > p {
+  font-size: clamp(17px, 1.3vw, 18px);
+}
+
+.data-note {
+  font-size: 14px;
+}
+
+.stat p:not(.stat-value),
+.ppl-role,
+.ppl-from,
+.reason-tags {
+  font-size: 15px;
+}
+
+.biz-list p {
+  font-size: 16px;
+}
+
+.stat h2 {
+  font-size: 16px;
+}
+
+.stat-value {
+  font-size: clamp(72px, 8.4vw, 136px);
+  color: var(--accent-d);
+}
+
+.stat-lead .stat-value {
+  color: var(--ink);
+}
+
+.num-list dd {
+  font-size: clamp(56px, 6.8vw, 104px);
+}
+
+.hours b {
+  font-size: clamp(34px, 3.8vw, 60px);
+}
+
+.fe-no {
+  color: var(--accent);
+}
+
+/* --- 選ばれる理由: 「こんな仕事」と同じホバー（青くなり、右に写真） --- */
+.fe-list > li {
+  position: relative;
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+  overflow: hidden;
+  transition: background 0.15s;
+}
+
+.fe-list > li > :not(img) {
+  position: relative;
+  z-index: 1;
+}
+
+.fe-list img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 24vw;
+  height: 100%;
+  object-fit: cover;
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path 0.25s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.fe-list p {
+  max-width: 640px;
+}
+
+@media (hover: hover) {
+  .fe-list > li:hover {
+    background: var(--accent);
+  }
+
+  .fe-list > li:hover .fe-no {
+    color: #fff;
+  }
+
+  .fe-list > li:hover img {
+    clip-path: inset(0);
+  }
+}
+
+/* --- 研修の横スクロール: 色を明るくし、イラストを足す --- */
+.stages-total {
+  margin-top: 18px;
+  font-weight: 900;
+  font-size: clamp(17px, 1.5vw, 21px);
+}
+
+.stages-total b {
+  margin-inline: 2px;
+  font-family: var(--font-en);
+  font-weight: 400;
+  font-size: 2.4em;
+  line-height: 1;
+  color: var(--accent-d);
+}
+
+.stage-ic {
+  margin-bottom: 8px;
+}
+
+.stage h3 small,
+.step h3 small {
+  margin-left: 12px;
+  font-family: var(--font-en);
+  font-weight: 400;
+  font-size: 0.78em;
+  letter-spacing: 0.02em;
+  color: var(--accent-d);
+}
+
+.step h3 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.step h3 small {
+  margin-left: 0;
+}
+
+.step-chapters {
+  margin-top: 8px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.step ul {
+  color: var(--accent-d);
+}
+
+/* --- 働く環境・福利厚生・フォロー体制: イラスト付きの項目 --- */
+.ws .ic {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.ws-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.ws-4 .ws-no {
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: var(--accent-d);
+}
+
+.tiles h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(16px, 1.35vw, 19px);
+}
+
+/* --- 社員紹介 --- */
+.ppl-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 1160px;
+}
+
+.ppl-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin-bottom: 16px;
+}
+
+.pp-body {
+  grid-template-columns: 5fr 7fr;
+}
+
+.pp-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 8px 0;
+  background: var(--ink);
+}
+
+.debuts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px clamp(28px, 5vw, 80px);
+}
+
+.debut {
+  padding-top: 14px;
+  border-top: 3px solid var(--line);
+}
+
+.debut-initial {
+  font-family: var(--font-en);
+  font-size: clamp(60px, 6.4vw, 100px);
+  line-height: 1.05;
+}
+
+.debut-initial small {
+  margin-left: 10px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.debut h3 {
+  margin: 6px 0 12px;
+  font-size: clamp(22px, 2.4vw, 34px);
+}
+
+.debut .spec + p {
+  margin-top: 12px;
+  font-weight: 700;
+}
+
+/* --- 募集要項: 項目ごとのイラスト付きカード --- */
+.req {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 24px);
+}
+
+.req article {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(14px, 2vw, 26px);
+  padding: clamp(18px, 2.2vw, 30px);
+  background: var(--paper);
+  border-bottom: 4px solid var(--accent);
+}
+
+.req-label {
+  display: inline-block;
+  padding: 0 12px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 900;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.req h3 {
+  margin: 6px 0 6px;
+  font-size: clamp(22px, 2.3vw, 32px);
+  color: var(--accent-d);
+}
+
+.req article p:not(.req-label) {
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* --- 選考フロー: イラスト --- */
+.flow .ic {
+  display: block;
+  margin-top: 6px;
+}
+
+/* --- よくある質問: 吹き出し --- */
+.faq {
+  max-width: 980px;
+  border-top: 0;
+}
+
+.faq-item + .faq-item {
+  margin-top: 30px;
+}
+
+.faq-q,
+.faq-a {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  max-width: 86%;
+  padding: 16px 22px;
+  line-height: 1.8;
+}
+
+.faq-q {
+  border: 2px solid var(--ink);
+  border-radius: 22px 22px 22px 4px;
+  font-weight: 900;
+  font-size: clamp(17px, 1.6vw, 21px);
+}
+
+.faq-a {
+  margin: 12px 0 0 auto;
+  border-radius: 22px 22px 4px 22px;
+  background: var(--tint);
+}
+
+.faq-q b,
+.faq-a b {
+  flex-shrink: 0;
+  font-family: var(--font-en);
+  font-weight: 400;
+  font-size: 1.5em;
+  line-height: 1.2;
+  color: var(--accent-d);
+}
+
+@media (max-width: 959px) {
+  .ws-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stage-ic {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+@media (max-width: 760px) {
+  body {
+    font-size: 16px;
+  }
+
+  .req,
+  .debuts,
+  .ws-4,
+  .pp-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .req .ic {
+    width: 54px;
+    height: 54px;
+  }
+
+  .faq-q,
+  .faq-a {
+    max-width: 95%;
+    padding: 14px 16px;
+    gap: 10px;
+  }
+
+  .fe-list img {
+    display: none;
+  }
+}
+
+/* --- 2026-11-20 追記: 整いすぎた感じを崩す（手描きの版ずれ風イラスト、線は所々だけ） --- */
+.ic {
+  overflow: visible;
+}
+
+.ic .c {
+  fill: var(--accent);
+}
+
+.ic-fill * {
+  stroke: none;
+}
+
+.ic-fill .w {
+  fill: none;
+}
+
+.ic-line * {
+  fill: none !important;
+}
+
+.ic-line {
+  stroke-width: 2.2;
+}
+
+.sh h2::after {
+  content: none;
+}
+
+.sh-stroke {
+  display: block;
+  width: clamp(150px, 16vw, 230px);
+  height: 14px;
+  margin-top: 8px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.sec-accent .sh-stroke {
+  stroke: var(--ink);
+}
+
+mark {
+  background: none;
+  text-decoration: underline wavy var(--accent) 3px;
+  text-underline-offset: 7px;
+}
+
+/* 募集要項: カードの枠をやめ、罫線の表に戻してイラストだけ添える */
+.req {
+  gap: 0 clamp(28px, 5vw, 72px);
+  border-top: 3px solid var(--line);
+}
+
+.req article {
+  padding: clamp(18px, 2vw, 26px) 0;
+  background: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.req-label {
+  padding: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.req h3 {
+  margin-top: 0;
+  color: var(--ink);
+}
+
+/* よくある質問: しっぽ付きの吹き出し。左右で少しずらす */
+.faq-q,
+.faq-a {
+  border-radius: 14px;
+}
+
+.faq-q {
+  border-width: 2px;
+}
+
+.faq-q::after,
+.faq-a::after {
+  content: '';
+  position: absolute;
+  bottom: -11px;
+  width: 20px;
+  height: 20px;
+  transform: rotate(45deg) skew(12deg, 12deg);
+}
+
+.faq-q::after {
+  left: 34px;
+  background: var(--paper);
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+
+.faq-a::after {
+  right: 40px;
+  background: var(--tint);
+}
+
+.faq-item:nth-child(odd) .faq-q {
+  rotate: -0.6deg;
+}
+
+.faq-item:nth-child(even) .faq-a {
+  rotate: 0.5deg;
+}
+
+.faq-item + .faq-item {
+  margin-top: 40px;
+}
+
+.faq-a {
+  margin-top: 22px;
+}
+
+/* --- 2026-11-20 追記: イラストを面と陰影で描き直した版。線画用の指定を打ち消す --- */
+.ic {
+  stroke: none;
+  fill: none;
+  overflow: visible;
+}
+
+.ic-blob {
+  fill: var(--tint);
+}
+
+.sec-ink .ic-blob,
+.stages .ic-blob,
+.ppl .ic-blob {
+  fill: var(--paper);
+}
+
+.sec-gray .ic-blob {
+  fill: var(--paper);
+}
+
+.step h3 .ic {
+  margin: -8px 0;
+}
+
+.req article {
+  align-items: center;
+}
+
+.ic-blob,
+.sec-gray .ic-blob {
+  fill: #d5eff2;
+}
+
+.sec-ink .ic-blob,
+.stages .ic-blob,
+.ppl .ic-blob {
+  fill: #c5e6ea;
+}
+
+
+.tiles li,
+.tiles h3 {
+  min-width: 0;
+}
+
+@media (max-width: 760px) {
+  .tiles h3 {
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    font-size: 15px;
+  }
+
+  .tiles .ic {
+    width: 36px;
+    height: 36px;
+  }
+
+  .ws .ic,
+  .req .ic,
+  .flow .ic {
+    width: 84px;
+    height: 84px;
+  }
+}
+
+/* =====================================================================
+   2026-11-20 ホバーの反応（元のデザインは変えず、触ったときの手応えを足す）
+   ===================================================================== */
+@media (hover: hover) {
+  /* ボタン: 色が左から塗り替わる */
+  .go {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .go::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s cubic-bezier(0.7, 0, 0.2, 1);
+  }
+
+  .go:hover::before {
+    transform: scaleX(1);
+  }
+
+  .go:hover {
+    background: var(--ink);
+    color: var(--ink);
+  }
+
+  .go-accent::before,
+  .band .go-accent::before {
+    background: var(--ink);
+  }
+
+  .go-accent:hover {
+    background: var(--accent);
+    color: var(--paper);
+  }
+
+  .go-white::before {
+    background: var(--accent);
+  }
+
+  .go-white:hover {
+    color: var(--ink);
+  }
+
+  .hd-entry,
+  .hd-casual {
+    transition: background 0.2s, color 0.2s, letter-spacing 0.2s;
+  }
+
+  .hd-entry:hover {
+    background: var(--ink);
+    color: var(--paper);
+    letter-spacing: 0.14em;
+  }
+
+  .hd-casual:hover {
+    background: var(--accent);
+    color: var(--ink);
+  }
+
+  /* 写真: ゆっくり寄る */
+  .photo,
+  .ph-photo {
+    overflow: hidden;
+  }
+
+  .photo img,
+  .ph-photo img,
+  .tiles img,
+  .ppl-thumb {
+    transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.4s;
+  }
+
+  .photo:hover img,
+  .ph-photo:hover img {
+    transform: scale(1.05);
+  }
+
+  .tiles li:hover img {
+    transform: translateY(-6px);
+    filter: saturate(1.15);
+  }
+
+  .tiles li:hover h3 {
+    color: var(--accent-d);
+  }
+
+  /* イラスト付きの項目: 上の罫線が青く伸び、イラストが少し跳ねる */
+  .ws > article,
+  .req > article,
+  .flow > li {
+    position: relative;
+  }
+
+  .ws > article::before,
+  .flow > li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -1px;
+    width: 100%;
+    height: 4px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.7, 0, 0.2, 1);
+  }
+
+  .ws > article:hover::before,
+  .flow > li:hover::before {
+    transform: scaleX(1);
+  }
+
+  .ic {
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .ws > article:hover .ic,
+  .req > article:hover .ic,
+  .flow > li:hover .ic,
+  .stage:hover .ic,
+  .step:hover .ic,
+  .tiles li:hover .ic {
+    transform: translateY(-6px) rotate(-6deg) scale(1.06);
+  }
+
+  .ws > article h3,
+  .req h3,
+  .step h3,
+  .voices h3 {
+    transition: color 0.2s;
+  }
+
+  .ws > article:hover h3,
+  .step:hover h3 {
+    color: var(--accent-d);
+  }
+
+  /* 募集要項・先輩の声・仕事の流れ: 行が少し右へ動く */
+  /* GSAP が transform を動かすので、ホバーは translate で動かす（transition を transform に掛けない） */
+  .req > article,
+  .voices > li {
+    transition: translate 0.3s;
+  }
+
+  .req > article:hover,
+  .voices > li:hover {
+    translate: 8px 0;
+  }
+
+  .voices > li:hover h3 {
+    color: var(--accent-d);
+  }
+
+  .step:hover .stage-no {
+    color: var(--accent);
+  }
+
+  .stage-no,
+  .flow-no {
+    transition: color 0.25s, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .stage:hover .stage-no {
+    transform: translateY(-6px);
+  }
+
+  .flow > li:hover .flow-no {
+    transform: translateY(-4px);
+  }
+
+  /* データ: 数字のマスが青くなる */
+  .stat {
+    transition: background 0.25s;
+  }
+
+  .stat:not(.stat-lead):hover {
+    background: var(--tint);
+  }
+
+  /* よくある質問: 吹き出しが少し浮く */
+  .faq-q,
+  .faq-a {
+    transition: translate 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s;
+  }
+
+  .faq-item:hover .faq-q {
+    translate: 0 -3px;
+  }
+
+  .faq-item:hover .faq-a {
+    translate: 6px 0;
+    background: #d5eff2;
+  }
+
+  .faq-item:hover .faq-a::after {
+    background: #d5eff2;
+  }
+
+  /* 社員紹介・募集中の仕事・次のページ */
+  .ppl-item:hover .ppl-thumb {
+    transform: scale(1.03);
+  }
+
+  .job-link span {
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .job-link:hover span {
+    transform: translateY(-50%) translateX(8px);
+  }
+
+  .next-en {
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.3s;
+  }
+
+  .next:hover .next-en {
+    transform: translateX(18px);
+  }
+
+  .subnav a {
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .subnav a:hover {
+    color: var(--accent-d);
+    border-bottom-color: var(--accent);
+  }
+
+  .ft nav a {
+    transition: color 0.2s, padding-left 0.2s;
+  }
+
+  .ft nav a:hover {
+    color: var(--accent-d);
+    padding-left: 6px;
+    text-decoration: none;
+  }
+}
+
+/* イラスト: 止まっているとのっぺり見えるので、ゆっくり上下させる */
+@media (prefers-reduced-motion: no-preference) {
+  .ic > :not(.ic-blob) {
+    animation: ic-float 5s ease-in-out infinite;
+  }
+
+  .ws > article:nth-child(even) .ic > :not(.ic-blob),
+  .req > article:nth-child(even) .ic > :not(.ic-blob),
+  .flow > li:nth-child(even) .ic > :not(.ic-blob),
+  .stage:nth-of-type(even) .ic > :not(.ic-blob) {
+    animation-delay: -2.5s;
+  }
+}
+
+@keyframes ic-float {
+  0%,
+  100% {
+    translate: 0 1.5px;
+  }
+
+  50% {
+    translate: 0 -2.5px;
+  }
+}
+
+/* --- 背景: 横断歩道の縞をごく薄く。右側にだけ出し、左へ向かって消える --- */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.55) 28%, transparent 62%);
+  mask-image: linear-gradient(to left, #000 0%, rgba(0, 0, 0, 0.55) 28%, transparent 62%);
+}
+
+.backdrop-stripes {
+  position: absolute;
+  inset: -20% -40% -20% 0;
+  background-image: repeating-linear-gradient(112deg, rgba(0, 164, 178, 0.075) 0 74px, transparent 74px 190px);
+}
+
+@media (max-width: 760px) {
+  .backdrop-stripes {
+    background-image: repeating-linear-gradient(112deg, rgba(0, 164, 178, 0.06) 0 40px, transparent 40px 110px);
+  }
+}
+
+/* =====================================================================
+   2026-11-20 テイストの整理
+   かわいい要素（淡い青の面・丸背景の絵・手描きの線・吹き出し・斜めの縞）をやめ、
+   もとの硬派なデザインに合わせて「はっきりした色の面」と「標識の図記号」でポップさを出す。
+   ===================================================================== */
+
+/* --- 標識スタイルの図記号 --- */
+.ic {
+  stroke: none;
+  fill: none;
+  overflow: visible;
+}
+
+.ic > * {
+  animation: none !important;
+}
+
+.ic-circle {
+  color: #fff;
+  --pb: var(--accent);
+}
+
+.ic-circle .pl {
+  fill: var(--accent);
+}
+
+.ic-diamond {
+  color: var(--ink);
+  --pb: var(--sun);
+}
+
+.ic-diamond .pl {
+  fill: var(--sun);
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+.ic-square {
+  color: var(--ink);
+  --pb: #fff;
+}
+
+.ic-square .pl {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 5;
+}
+
+/* 青い面の上では、青い丸の標識が沈むので白地にする */
+.stages .ic-circle,
+.sec-accent .ic-circle {
+  color: var(--ink);
+  --pb: #fff;
+}
+
+.stages .ic-circle .pl,
+.sec-accent .ic-circle .pl {
+  fill: #fff;
+}
+
+/* --- 淡い青の面をやめ、はっきりした色の面と白にする --- */
+.stages {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.stages-head p,
+.stage ul {
+  color: var(--ink);
+}
+
+.stage-no,
+.stage h3 small,
+.stages-total b {
+  color: #fff;
+}
+
+.stage,
+.stage-end {
+  border-color: rgba(16, 16, 17, 0.28);
+}
+
+.ppl,
+.sec-ink {
+  background: var(--sun);
+  color: var(--ink);
+}
+
+.ppl .sh-en,
+.sh-invert .sh-en {
+  color: var(--ink);
+}
+
+.ppl-list,
+.ppl-item,
+.sec-ink .compare article,
+.sec-ink .flow li,
+.sec-ink .hours li,
+.step-invert,
+.step-invert:last-of-type,
+.sec-ink .big-list,
+.sec-ink .big-list li {
+  border-color: var(--ink);
+}
+
+.compare-row p {
+  color: rgba(16, 16, 17, 0.38);
+}
+
+.compare-row .compare-ours,
+.hours b,
+.flow-no,
+.step-invert .stage-no {
+  color: var(--ink);
+}
+
+.ph,
+.pp {
+  background: var(--paper);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+.ph-en,
+.pp-initial {
+  color: var(--accent);
+}
+
+.num-list {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.num-list > div {
+  border-bottom-color: var(--line);
+}
+
+.num-list dd {
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .ppl-item:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .stat:not(.stat-lead):hover {
+    background: var(--sun);
+  }
+
+  .sec-ink .ws > article::before,
+  .sec-ink .flow > li::before {
+    background: var(--ink);
+  }
+}
+
+/* --- 見出し: 手描きの線をやめ、英字ラベルの前に短い罫線 --- */
+.sh-en {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sh-en::before {
+  content: '';
+  width: 36px;
+  height: 3px;
+  background: currentColor;
+}
+
+mark {
+  text-decoration: none;
+  background: linear-gradient(transparent 58%, var(--sun) 58%);
+}
+
+/* --- よくある質問: 吹き出しをやめ、太い Q と A の文字組み --- */
+.faq {
+  max-width: none;
+  border-top: 3px solid var(--line);
+}
+
+.faq-item,
+.faq-item + .faq-item {
+  margin: 0;
+  padding: clamp(18px, 2vw, 28px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-q,
+.faq-a {
+  display: grid;
+  grid-template-columns: clamp(42px, 5vw, 76px) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0 8px;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  rotate: none !important;
+  translate: none !important;
+}
+
+.faq-q::after,
+.faq-a::after {
+  content: none;
+}
+
+.faq-a {
+  margin-top: 6px;
+}
+
+.faq-q b {
+  font-size: clamp(36px, 3.6vw, 56px);
+  line-height: 1;
+  color: var(--accent);
+  transition: color 0.2s;
+}
+
+.faq-a b {
+  font-size: clamp(22px, 2.1vw, 30px);
+  line-height: 1;
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .faq-item:hover .faq-a {
+    background: none;
+  }
+
+  .faq-item:hover .faq-q b {
+    color: var(--ink);
+  }
+}
+
+/* --- 背景: シャボン玉のような薄い輪（白い面の後ろにだけ見える） --- */
+.bubbles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* --- 2026-11-20 追記: 色の面はさりげなく。黄色ベタの大きな面はやめ、もとのグレー（参考サイトの生成りに近い）を使う --- */
+.ppl,
+.sec-ink {
+  background: var(--gray);
+  color: var(--ink);
+}
+
+.ppl-list,
+.ppl-item,
+.sec-ink .compare article,
+.sec-ink .flow li,
+.sec-ink .hours li,
+.step-invert,
+.step-invert:last-of-type,
+.sec-ink .big-list,
+.sec-ink .big-list li {
+  border-color: var(--line);
+}
+
+.hours b,
+.flow-no,
+.step-invert .stage-no,
+.compare-row .compare-ours {
+  color: var(--accent);
+}
+
+@media (hover: hover) {
+  .ppl-item:hover {
+    background: var(--accent);
+    color: var(--ink);
+  }
+
+  .stat:not(.stat-lead):hover {
+    background: var(--gray);
+  }
+}
+
+.req h3 {
+  font-size: clamp(18px, 1.55vw, 22px);
+  line-height: 1.5;
+}
+
+
+/* =====================================================================
+   2026-11-20 アイコンを Claude Design で作り直し（標識の板はやめた）
+   黒・青・黄・白の4色。色は変数で持ち、面の色に応じて差し替える。
+   ===================================================================== */
+.ic {
+  --ik: var(--ink);
+  --ia: var(--accent);
+  --iy: var(--sun);
+  --iw: #fff;
+  stroke: none;
+  fill: none;
+  overflow: visible;
+}
+
+/* 板のぶん大きく取っていた寸法を、絵だけの大きさに合わせる */
+.ws .ic,
+.req .ic,
+.flow .ic {
+  width: 64px;
+  height: 64px;
+}
+
+.step h3 .ic {
+  width: 44px;
+  height: 44px;
+  margin: -4px 0;
+}
+
+.tiles .ic {
+  width: 30px;
+  height: 30px;
+}
+
+/* 青い面の上では白い板に載せず、青と白を入れ替えて面になじませる（画面や窓は地の青で抜ける） */
+.stages .ic {
+  --ia: #fff;
+  --iw: var(--accent);
+  width: 72px;
+  height: 72px;
+}
+
+@media (max-width: 760px) {
+  .ws .ic,
+  .req .ic,
+  .flow .ic {
+    width: 52px;
+    height: 52px;
+  }
+
+  .tiles .ic {
+    width: 26px;
+    height: 26px;
+  }
+
+  .stages .ic {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+/* =====================================================================
+   2026-11-20 背景: シャボン玉をやめ、淡い光のにじみだけにする
+   形・輪郭は出さない。白やグレーの面の後ろで、色の気配がゆっくり動く。
+   ===================================================================== */
+.glow {
+  --sy: 0;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.glow i {
+  position: absolute;
+  width: 52vw;
+  height: 52vw;
+  min-width: 420px;
+  min-height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 164, 178, 0.13), rgba(0, 164, 178, 0.05) 55%, transparent);
+  animation: glow-drift 28s ease-in-out infinite alternate;
+}
+
+.glow i:nth-child(1) {
+  top: -14vw;
+  right: -12vw;
+  translate: 0 calc(var(--sy) * 0.05px);
+}
+
+.glow i:nth-child(2) {
+  bottom: -20vw;
+  left: -16vw;
+  background: radial-gradient(closest-side, rgba(255, 216, 74, 0.16), rgba(255, 216, 74, 0.06) 55%, transparent);
+  translate: 0 calc(var(--sy) * -0.07px);
+  animation-duration: 34s;
+  animation-delay: -12s;
+}
+
+.glow i:nth-child(3) {
+  top: 38%;
+  left: 34%;
+  width: 34vw;
+  height: 34vw;
+  min-width: 280px;
+  min-height: 280px;
+  background: radial-gradient(closest-side, rgba(0, 164, 178, 0.08), transparent);
+  translate: calc(var(--sy) * 0.03px) calc(var(--sy) * -0.04px);
+  animation-duration: 40s;
+  animation-delay: -20s;
+}
+
+@keyframes glow-drift {
+  from {
+    transform: translate3d(-3vw, -2vw, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(4vw, 3vw, 0) scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow i {
+    animation: none;
+  }
+}
+
+/* 2026-11-20 追記: 光がスクロールとカーソルに少しついてくる（--mx / --my は -1〜1） */
+.glow {
+  --mx: 0;
+  --my: 0;
+}
+
+.glow i:nth-child(1) {
+  translate: calc(var(--mx) * 46px) calc(var(--sy) * 0.11px + var(--my) * 34px);
+}
+
+.glow i:nth-child(2) {
+  translate: calc(var(--mx) * -38px) calc(var(--sy) * -0.14px + var(--my) * -28px);
+}
+
+.glow i:nth-child(3) {
+  translate: calc(var(--sy) * 0.06px + var(--mx) * 90px) calc(var(--sy) * -0.09px + var(--my) * 70px);
+}
+
+/* 2026-11-20 追記: 止まって見えるので、漂う速さと幅を上げる（濃さは変えない） */
+.glow i {
+  animation: glow-drift2 11s ease-in-out infinite alternate;
+}
+
+.glow i:nth-child(2) {
+  animation-name: glow-drift3;
+  animation-duration: 13s;
+  animation-delay: -5s;
+}
+
+.glow i:nth-child(3) {
+  animation-name: glow-drift4;
+  animation-duration: 9s;
+  animation-delay: -3s;
+}
+
+.glow i:nth-child(1) {
+  translate: calc(var(--mx) * 110px) calc(var(--sy) * 0.2px + var(--my) * 80px);
+}
+
+.glow i:nth-child(2) {
+  translate: calc(var(--mx) * -90px) calc(var(--sy) * -0.24px + var(--my) * -70px);
+}
+
+.glow i:nth-child(3) {
+  translate: calc(var(--sy) * 0.1px + var(--mx) * 200px) calc(var(--sy) * -0.16px + var(--my) * 150px);
+}
+
+@keyframes glow-drift2 {
+  from {
+    transform: translate3d(-12vw, -5vw, 0) scale(0.92);
+  }
+
+  to {
+    transform: translate3d(8vw, 9vw, 0) scale(1.2);
+  }
+}
+
+@keyframes glow-drift3 {
+  from {
+    transform: translate3d(-6vw, 6vw, 0) scale(1.15);
+  }
+
+  to {
+    transform: translate3d(14vw, -8vw, 0) scale(0.95);
+  }
+}
+
+@keyframes glow-drift4 {
+  from {
+    transform: translate3d(-16vw, 8vw, 0) scale(0.9);
+  }
+
+  to {
+    transform: translate3d(14vw, -10vw, 0) scale(1.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow i {
+    animation: none;
+  }
+}
+
+
+/* =====================================================================
+   2026-11-20 先方イメージ（漫画風の吹き出し）を反映
+   形は漫画の吹き出し、色はサイトの黒・白・青・黄だけ。網点や多色は使わない。
+   ===================================================================== */
+
+/* --- よくある質問: 質問は太い縁の吹き出し、答えはその下に受ける --- */
+.faq {
+  display: grid;
+  gap: clamp(30px, 3.4vw, 48px);
+  max-width: 1040px;
+  border-top: 0;
+}
+
+.faq-item,
+.faq-item + .faq-item {
+  display: grid;
+  gap: 22px;
+  padding: 0;
+  border: 0;
+}
+
+.faq-q {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-self: start;
+  max-width: 100%;
+  padding: 16px 30px 16px 20px;
+  border: 3px solid var(--ink);
+  border-radius: 40px;
+  background: #fff;
+  box-shadow: 6px 6px 0 var(--accent);
+  font-weight: 900;
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.5;
+  rotate: -0.8deg !important;
+  transition: box-shadow 0.25s, translate 0.25s;
+}
+
+.faq-item:nth-child(even) .faq-q {
+  rotate: 0.8deg !important;
+  box-shadow: 6px 6px 0 var(--sun);
+}
+
+/* しっぽ */
+.faq-q::after {
+  content: '';
+  position: absolute;
+  left: 46px;
+  bottom: -13px;
+  width: 20px;
+  height: 20px;
+  border: solid var(--ink);
+  border-width: 0 3px 3px 0;
+  background: #fff;
+  transform: rotate(45deg) skew(12deg, 12deg);
+}
+
+.faq-q b {
+  flex-shrink: 0;
+  font-family: var(--font-en);
+  font-weight: 400;
+  font-size: clamp(30px, 2.8vw, 42px);
+  line-height: 1;
+  color: var(--accent);
+}
+
+.faq-a {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0 0 0 clamp(18px, 4vw, 64px);
+  padding: 0;
+  line-height: 1.95;
+}
+
+.faq-a b {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--sun);
+  font-family: var(--font-en);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--ink);
+  translate: 0 4px;
+}
+
+@media (hover: hover) {
+  .faq-item:hover .faq-q {
+    translate: -2px -2px !important;
+    box-shadow: 9px 9px 0 var(--accent);
+  }
+
+  .faq-item:nth-child(even):hover .faq-q {
+    box-shadow: 9px 9px 0 var(--sun);
+  }
+
+  .faq-item:hover .faq-q b {
+    color: var(--accent);
+  }
+}
+
+/* --- 求める人物像: ギザギザ・角・楕円の吹き出しを並べる --- */
+.fit-bubbles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 34px) clamp(14px, 2vw, 28px);
+  margin: clamp(28px, 4vw, 56px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fit-bubbles li {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-width: 230px;
+  min-height: 150px;
+  padding: 44px 52px;
+  font-weight: 900;
+  font-size: clamp(16px, 1.45vw, 20px);
+  line-height: 1.5;
+  text-align: center;
+  color: var(--ink);
+  filter: drop-shadow(6px 6px 0 rgba(16, 16, 17, 0.85));
+  transition: translate 0.3s, rotate 0.3s;
+}
+
+.fit-bubbles li::before,
+.fit-bubbles li::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+}
+
+.fit-bubbles li::before {
+  inset: 0;
+  background: var(--ink);
+}
+
+.fit-bubbles li::after {
+  inset: 5px;
+  background: #fff;
+}
+
+/* ギザギザ */
+.fit-bubbles li:nth-child(3n + 1) {
+  rotate: -3deg;
+  padding: 56px 64px;
+}
+
+.fit-bubbles li:nth-child(3n + 1)::before,
+.fit-bubbles li:nth-child(3n + 1)::after {
+  clip-path: polygon(50.0% 0.0%, 58.4% 7.8%, 69.1% 3.8%, 72.8% 15.9%, 85.4% 14.6%, 85.8% 26.1%, 96.2% 30.9%, 90.2% 42.0%, 100.0% 50.0%, 92.2% 58.4%, 96.2% 69.1%, 84.1% 72.8%, 85.4% 85.4%, 73.9% 85.8%, 69.1% 96.2%, 58.0% 90.2%, 50.0% 100.0%, 41.6% 92.2%, 30.9% 96.2%, 27.2% 84.1%, 14.6% 85.4%, 14.2% 73.9%, 3.8% 69.1%, 9.8% 58.0%, 0.0% 50.0%, 7.8% 41.6%, 3.8% 30.9%, 15.9% 27.2%, 14.6% 14.6%, 26.1% 14.2%, 30.9% 3.8%, 42.0% 9.8%);
+}
+
+/* 角ばった吹き出し（しっぽつき） */
+.fit-bubbles li:nth-child(3n + 2) {
+  rotate: 2deg;
+  padding: 36px 48px 58px;
+}
+
+.fit-bubbles li:nth-child(3n + 2)::before,
+.fit-bubbles li:nth-child(3n + 2)::after {
+  clip-path: polygon(7% 0, 93% 0, 100% 42%, 93% 80%, 36% 80%, 20% 100%, 23% 80%, 7% 80%, 0 42%);
+}
+
+.fit-bubbles li:nth-child(3n + 2)::after {
+  background: var(--sun);
+}
+
+/* 楕円 */
+.fit-bubbles li:nth-child(3n) {
+  rotate: -1.5deg;
+}
+
+.fit-bubbles li:nth-child(3n)::before,
+.fit-bubbles li:nth-child(3n)::after {
+  clip-path: ellipse(50% 50%);
+}
+
+@media (hover: hover) {
+  .fit-bubbles li:hover {
+    translate: 0 -6px;
+    rotate: 0deg;
+  }
+}
+
+@media (max-width: 760px) {
+  .faq-q {
+    padding: 13px 20px 13px 14px;
+    border-radius: 26px;
+    box-shadow: 4px 4px 0 var(--accent);
+  }
+
+  .faq-item:nth-child(even) .faq-q {
+    box-shadow: 4px 4px 0 var(--sun);
+  }
+
+  .faq-a {
+    margin-left: 6px;
+    gap: 10px;
+  }
+
+  .faq-a b {
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+  }
+
+  .fit-bubbles {
+    gap: 14px 8px;
+  }
+
+  .fit-bubbles li {
+    min-width: 150px;
+    min-height: 110px;
+    padding: 30px 30px;
+    font-size: 14px;
+    filter: drop-shadow(4px 4px 0 rgba(16, 16, 17, 0.85));
+  }
+
+  .fit-bubbles li:nth-child(3n + 1) {
+    padding: 40px 40px;
+  }
+
+  .fit-bubbles li:nth-child(3n + 2) {
+    padding: 24px 30px 44px;
+  }
+}
+
+/* 2026-11-20 追記: 吹き出しの文字を漫画の書き文字に近いフォントに。動きも足す */
+.faq-q,
+.fit-bubbles li {
+  font-family: var(--font-pop), var(--font-body), sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.faq-q b {
+  font-family: var(--font-en);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 出たあと、ふわふわ上下する（1個ずつ周期をずらす） */
+  .fit-bubbles li.is-in {
+    animation: pop-float 4.6s ease-in-out infinite;
+  }
+
+  .fit-bubbles li.is-in:nth-child(2n) {
+    animation-duration: 5.4s;
+    animation-delay: -1.8s;
+  }
+
+  .fit-bubbles li.is-in:nth-child(3n) {
+    animation-duration: 6.1s;
+    animation-delay: -3.1s;
+  }
+
+  /* 質問の Q がときどき跳ねる */
+  .faq-q.is-in b {
+    animation: pop-hop 3.8s ease-in-out infinite;
+  }
+
+  .faq-item:nth-child(even) .faq-q.is-in b {
+    animation-delay: -1.9s;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* 触ると、ぷるっと震える */
+  .fit-bubbles li:hover {
+    translate: none;
+    animation: pop-shake 0.5s ease-in-out;
+  }
+
+  .faq-item:hover .faq-q {
+    animation: pop-shake 0.45s ease-in-out;
+  }
+}
+
+@keyframes pop-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -9px;
+  }
+}
+
+@keyframes pop-hop {
+  0%,
+  78%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+
+  84% {
+    translate: 0 -7px;
+    rotate: -10deg;
+  }
+
+  90% {
+    translate: 0 0;
+    rotate: 6deg;
+  }
+
+  95% {
+    translate: 0 -3px;
+    rotate: 0deg;
+  }
+}
+
+@keyframes pop-shake {
+  0%,
+  100% {
+    scale: 1;
+  }
+
+  25% {
+    scale: 1.07 0.95;
+  }
+
+  55% {
+    scale: 0.96 1.06;
+  }
+
+  80% {
+    scale: 1.03 0.98;
+  }
+}
+
+/* 2026-11-20 追記: 触っていなくても動いて見えるよう、光を円を描くように大きく回す。明るさもゆっくり変える */
+.glow i {
+  animation: glow-orbit-a 14s ease-in-out infinite, glow-breathe 5s ease-in-out infinite alternate;
+}
+
+.glow i:nth-child(2) {
+  animation: glow-orbit-b 17s ease-in-out infinite, glow-breathe 6.5s ease-in-out infinite alternate;
+  animation-delay: -6s, -2s;
+}
+
+.glow i:nth-child(3) {
+  animation: glow-orbit-c 11s ease-in-out infinite, glow-breathe 4s ease-in-out infinite alternate;
+  animation-delay: -4s, -1s;
+}
+
+@keyframes glow-orbit-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  25% {
+    transform: translate3d(-22vw, 6vw, 0) scale(1.18);
+  }
+
+  50% {
+    transform: translate3d(-30vw, 22vw, 0) scale(0.95);
+  }
+
+  75% {
+    transform: translate3d(-8vw, 16vw, 0) scale(1.1);
+  }
+}
+
+@keyframes glow-orbit-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+
+  25% {
+    transform: translate3d(20vw, -10vw, 0) scale(0.92);
+  }
+
+  50% {
+    transform: translate3d(34vw, -24vw, 0) scale(1.2);
+  }
+
+  75% {
+    transform: translate3d(12vw, -18vw, 0) scale(1);
+  }
+}
+
+@keyframes glow-orbit-c {
+  0%,
+  100% {
+    transform: translate3d(-18vw, 6vw, 0) scale(0.95);
+  }
+
+  25% {
+    transform: translate3d(6vw, -14vw, 0) scale(1.3);
+  }
+
+  50% {
+    transform: translate3d(22vw, 4vw, 0) scale(1.05);
+  }
+
+  75% {
+    transform: translate3d(2vw, 16vw, 0) scale(1.25);
+  }
+}
+
+@keyframes glow-breathe {
+  from {
+    opacity: 0.55;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow i,
+  .glow i:nth-child(2),
+  .glow i:nth-child(3) {
+    animation: none;
+  }
+}

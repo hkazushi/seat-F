@@ -1,4 +1,4 @@
-import { EntryBand, PageHead, PageNext, Photo, SectionHead, Zebra } from '../components/Parts';
+import { EntryBand, Icon, PageHead, PageNext, Photo, SectionHead, Zebra } from '../components/Parts';
 import { AREAS, COMPANY, HOLIDAYS, HOURS, WORK_STYLES } from '../lib/content';
 
 export const metadata = { title: '働く環境' };
@@ -9,10 +9,11 @@ export default function WorkStyle() {
       <PageHead en="WORK STYLE" title="働く環境" lead="仕事はもちろん、プライベートも大事にしてほしいから。" img="/img/talk.jpg" />
 
       <section className="sec">
-        <SectionHead en="STYLE" title="スキルがつくほど、選べるようになる。" />
+        <SectionHead line en="STYLE" title="スキルがつくほど、選べるようになる。" />
         <div className="ws">
           {WORK_STYLES.map((w, i) => (
             <article key={w.title}>
+              <Icon name={w.icon} size={92} />
               <p className="ws-no">{String(i + 1).padStart(2, '0')}</p>
               <h3>{w.title}</h3>
               <p>{w.body}</p>

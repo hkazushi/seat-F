@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { EntryBand } from '../../components/Parts';
-import { MEMBERS } from '../../lib/content';
+import { EntryBand, Go } from '../../components/Parts';
+import { COMPANY, MEMBERS } from '../../lib/content';
 
 export function generateStaticParams() {
   return MEMBERS.map((p) => ({ slug: p.slug }));
@@ -10,7 +10,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const person = MEMBERS.find((p) => p.slug === slug);
-  return { title: person ? `${person.initial}｜社員紹介` : '社員紹介' };
+  return { title: person ? `${person.initial}さん｜社員紹介` : '社員紹介' };
 }
 
 export default async function Member({ params }) {
@@ -28,7 +28,7 @@ export default async function Member({ params }) {
         </p>
         <div className="pp-text">
           <p className="pp-role">
-            {person.initial}　{person.role}／{person.age}歳
+            {person.initial}さん／{person.before}
           </p>
           <h1>{person.lead}</h1>
         </div>
@@ -36,8 +36,9 @@ export default async function Member({ params }) {
 
       <div className="pp-body">
         <aside className="pp-profile">
-          <p className="sh-en">PROFILE</p>
-          <p>{person.from}</p>
+          <p className="sh-en">MOVIE</p>
+          <video className="pp-video" src={person.video} poster={person.poster} controls playsInline preload="none" />
+          <p>インタビュー動画（音声あり）</p>
         </aside>
         <section className="qa">
           {person.qa.map(([q, a]) => (
@@ -46,13 +47,18 @@ export default async function Member({ params }) {
               <p>{a}</p>
             </article>
           ))}
+          <div className="mt-go">
+            <Go href={COMPANY.instagram} external>
+              Instagramでほかの社員も見る
+            </Go>
+          </div>
         </section>
       </div>
 
       <nav className="pp-next" aria-label="次のインタビュー">
         <Link href={`/members/${next.slug}/`}>
           <small>NEXT</small>
-          {next.initial}　{next.role}
+          {next.initial}さん
         </Link>
         <Link href="/members/">
           <small>LIST</small>

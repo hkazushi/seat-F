@@ -9,7 +9,7 @@ export default function Philosophy() {
       <PageHead en="PHILOSOPHY" title="企業理念" lead="思いをつなぎ、未来をつくる。" img="/img/town.jpg" sub current="/philosophy/" />
 
       <section className="sec concept">
-        <SectionHead en="CONCEPT" title={CONCEPT.lead} />
+        <SectionHead line en="CONCEPT" title={CONCEPT.lead} />
         <p className="concept-body">{CONCEPT.body}</p>
       </section>
 

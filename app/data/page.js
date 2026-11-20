@@ -22,7 +22,7 @@ export default function Data() {
       </section>
 
       <section className="sec sec-ink">
-        <SectionHead en="COMPARE" title="全国平均と比べると。" invert />
+        <SectionHead line en="COMPARE" title="全国平均と比べると。" invert />
         <div className="compare">
           {COMPARES.map((c) => (
             <article key={c.label}>

@@ -1,5 +1,8 @@
 import Link from 'next/link';
 import { NAV, PAGE_ORDER } from '../lib/content';
+import Icon from './Icons';
+
+export { Icon };
 
 export function Zebra() {
   return <div className="zebra" data-zebra aria-hidden="true" />;
@@ -27,7 +30,7 @@ export function Go({ href, children, tone = 'ink', external = false }) {
   );
 }
 
-export function PageHead({ en, title, lead, img = '/img/crossing.jpg', sub = false, current }) {
+export function PageHead({ en, title, lead, img = '/img/team.jpg', sub = false, current }) {
   const children = NAV[0].children;
   return (
     <>
@@ -56,9 +59,10 @@ export function PageHead({ en, title, lead, img = '/img/crossing.jpg', sub = fal
   );
 }
 
-export function SectionHead({ en, title, lead, invert = false }) {
+export function SectionHead({ en, title, lead, invert = false, line = false }) {
+  const cls = ['sh', invert && 'sh-invert', line && 'sh-line'].filter(Boolean).join(' ');
   return (
-    <header className={invert ? 'sh sh-invert' : 'sh'}>
+    <header className={cls}>
       <p className="sh-en">{en}</p>
       <h2>{title}</h2>
       {lead && <p className="sh-lead">{lead}</p>}
@@ -89,16 +93,6 @@ export function PageNext({ current }) {
 export function EntryBand() {
   return (
     <section className="band">
-      <video
-        className="band-video"
-        src="/video/crossing.mp4"
-        poster="/img/crossing.jpg"
-        autoPlay
-        muted
-        loop
-        playsInline
-        aria-hidden="true"
-      />
       <div className="band-body">
         <h2>
           渡るなら、

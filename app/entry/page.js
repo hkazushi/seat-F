@@ -7,7 +7,7 @@ export const metadata = { title: 'エントリー' };
 export default function Entry() {
   return (
     <>
-      <PageHead en="ENTRY" title="エントリー" lead="良いことも、リアルも、面談で全部話します。" img="/img/crossing.jpg" />
+      <PageHead en="ENTRY" title="エントリー" lead="良いことも、リアルも、面談で全部話します。" img="/img/talk.jpg" />
       <section className="form-wrap">
         <EntryForm />
         <aside className="form-side">

@@ -42,3 +42,9 @@ next-env.d.ts
 
 # local tool settings
 .claude/
+
+# 議事録・録音の文字起こし（Public リポジトリに上げない）
+meetings/
+
+# 確認用スクリーンショット
+notes/preview/

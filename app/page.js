@@ -1,6 +1,8 @@
 import Link from 'next/link';
-import { EntryBand, Go, Photo, SectionHead, Zebra } from './components/Parts';
+import { EntryBand, Go, Icon, Photo, SectionHead, Zebra } from './components/Parts';
 import { FEATURES, JOBS, MEMBERS, MOVES_FROM, NUMBERS, PROJECTS, STAGES } from './lib/content';
+
+const REASON_IMAGES = ['/img/learn.jpg', '/img/talk.jpg', '/img/position.jpg'];
 
 export default function Home() {
   return (
@@ -82,7 +84,7 @@ export default function Home() {
       </section>
 
       <section className="sec">
-        <SectionHead en="FEATURES" title="シートエフが、選ばれる理由。" />
+        <SectionHead line en="FEATURES" title="シートエフが、選ばれる理由。" />
         <ol className="fe-list">
           {FEATURES.slice(0, 3).map((f, i) => (
             <li key={f.title}>
@@ -91,6 +93,7 @@ export default function Home() {
                 <h3>{f.title}</h3>
                 <p>{f.body}</p>
               </div>
+              <img src={REASON_IMAGES[i]} alt="" loading="lazy" />
             </li>
           ))}
         </ol>
@@ -113,6 +116,7 @@ export default function Home() {
           {STAGES.map((s) => (
             <article className="stage" key={s.no}>
               <p className="stage-no">{s.no}</p>
+              <Icon name={s.icon} size={104} className="stage-ic" />
               <h3>{s.title}</h3>
               <p>{s.body}</p>
               {s.tools && (
@@ -148,28 +152,14 @@ export default function Home() {
         </ol>
       </section>
 
-      <section className="split sec">
-        <Photo src="/img/room.jpg" />
-        <div>
-          <SectionHead en="SHARE HOUSE" title="上京するなら、部屋はある。" />
-          <p>
-            家具付きで、電気・ガス・水道・Wi-Fiも完備のシェアハウスを用意しています。初めての上京でも、ここから始められます。同期入社も多いので、一緒に成長する仲間もできます。
-          </p>
-          <div className="mt-go">
-            <Go href="/benefits/">制度・福利厚生を見る</Go>
-          </div>
-        </div>
-      </section>
-
       <section className="ppl">
-        <SectionHead en="MEMBERS" title="別の場所から、来た人たち。" invert />
+        <SectionHead line en="MEMBERS" title="別の場所から、来た人たち。" invert />
         <div className="ppl-list">
           {MEMBERS.map((p) => (
             <Link href={`/members/${p.slug}/`} key={p.slug} className="ppl-item">
+              <img className="ppl-thumb" src={p.poster} alt="" loading="lazy" />
               <p className="ppl-initial">{p.initial}</p>
-              <p className="ppl-role">
-                {p.role}／{p.age}歳
-              </p>
+              <p className="ppl-role">{p.before}</p>
               <p className="ppl-lead">{p.lead}</p>
             </Link>
           ))}
