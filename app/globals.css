@@ -4143,3 +4143,17 @@ mark {
     box-shadow: var(--pp) 0 0 var(--accent);
   }
 }
+
+/* --- 2026-12-07 選ばれる理由: 説明文をPC幅では1行に（先方依頼）。幅が足りない画面では折り返す --- */
+@media (min-width: 1280px) {
+  .fe-list p {
+    max-width: none;
+    white-space: nowrap;
+    font-size: min(17px, 1.11vw);
+  }
+
+  /* 1行だと文が右端まで伸びて写真と重なるので、この幅では写真を出さず青くなるだけにする */
+  .fe-list img {
+    display: none;
+  }
+}
