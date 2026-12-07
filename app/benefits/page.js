@@ -1,5 +1,5 @@
 import { EntryBand, Icon, PageHead, PageNext, SectionHead, Zebra } from '../components/Parts';
-import { BENEFIT_TILES, EVENTS, PERKS, REUSE, SUMISAPO, SYSTEMS } from '../lib/content';
+import { BENEFIT_TILES, EVENTS, EVENT_PHOTOS, PERKS, REUSE, SUMISAPO, SYSTEMS } from '../lib/content';
 
 export const metadata = { title: '制度・福利厚生' };
 
@@ -67,6 +67,13 @@ export default function Benefits() {
           <p className="line-list">{EVENTS.join('／')}</p>
           <p>参加は任意です。</p>
         </div>
+        <ul className="event-photos">
+          {EVENT_PHOTOS.map((src) => (
+            <li key={src}>
+              <img src={src} alt="社内イベントの様子" loading="lazy" />
+            </li>
+          ))}
+        </ul>
       </section>
 
       <PageNext current="/benefits/" />

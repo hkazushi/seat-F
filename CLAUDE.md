@@ -24,7 +24,7 @@ GitHub: https://github.com/hkazushi/seat-F （**Public**）
 
 ### ページ
 
-`/` `/philosophy` `/features` `/data` `/work` `/work-style` `/benefits` `/members`（+ `k-s` `t-h`）`/recruit` `/entry` `/entry/thanks`
+`/` `/philosophy` `/features` `/data` `/work` `/work-style` `/benefits` `/members`（+ `k-s` `t-h` `a-m`）`/recruit` `/entry` `/entry/thanks`
 
 ---
 
