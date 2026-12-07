@@ -4110,3 +4110,36 @@ mark {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* 2026-12-07 社員一覧のサムネイルの大きさをそろえる。
+   端のカードだけ内側の余白が片方 0 なので、同じ幅の列だと写真の幅が変わっていた。
+   余白のぶんだけ列の幅を変えて、3枚の写真を同じ大きさにする */
+@media (min-width: 761px) {
+  .ppl-list {
+    --pp: clamp(16px, 2vw, 28px);
+    --pw: calc((100% - var(--pp) * 4) / 3);
+    grid-template-columns: calc(var(--pw) + var(--pp)) calc(var(--pw) + var(--pp) * 2) calc(var(--pw) + var(--pp));
+  }
+
+  .ppl-item {
+    padding-inline: var(--pp);
+  }
+
+  .ppl-item:first-child,
+  .ppl-item:hover:first-child {
+    padding-left: 0;
+  }
+
+  .ppl-item:last-child {
+    padding-right: 0;
+  }
+
+  /* 端のカードは、ホバーの色だけ外側へ余白ぶん広げる（中身は動かさない） */
+  .ppl-item:hover:first-child {
+    box-shadow: calc(var(--pp) * -1) 0 0 var(--accent);
+  }
+
+  .ppl-item:hover:last-child {
+    box-shadow: var(--pp) 0 0 var(--accent);
+  }
+}
