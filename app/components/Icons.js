@@ -45,6 +45,7 @@ const ICONS = {
   shapes: "<circle cx=\"18\" cy=\"20\" r=\"14\" fill=\"var(--ia)\"/><rect x=\"36\" y=\"6\" width=\"24\" height=\"24\" fill=\"var(--ik)\"/><path d=\"M40 60l11-22 11 22z\" fill=\"var(--iy)\" stroke=\"var(--ik)\" stroke-width=\"3.500\"/><path d=\"M4 44h22M4 54h14\" fill=\"none\" stroke=\"var(--ik)\" stroke-width=\"4\" stroke-linecap=\"square\"/>",
   images: "<rect x=\"14\" y=\"4\" width=\"48\" height=\"36\" fill=\"var(--ia)\"/><rect x=\"2\" y=\"16\" width=\"50\" height=\"44\" fill=\"var(--ik)\"/><rect x=\"7\" y=\"21\" width=\"40\" height=\"34\" fill=\"var(--iw)\"/><path d=\"M7 55l13-17 9 11 6-7 12 13z\" fill=\"var(--ia)\"/><circle cx=\"37\" cy=\"31\" r=\"4.500\" fill=\"var(--iy)\"/>",
   camera: "<circle cx=\"14\" cy=\"14\" r=\"10\" fill=\"var(--ik)\"/><circle cx=\"34\" cy=\"14\" r=\"10\" fill=\"var(--ik)\"/><circle cx=\"14\" cy=\"14\" r=\"3.500\" fill=\"var(--iw)\"/><circle cx=\"34\" cy=\"14\" r=\"3.500\" fill=\"var(--iw)\"/><rect x=\"3\" y=\"24\" width=\"42\" height=\"32\" fill=\"var(--ik)\"/><path d=\"M45 34l17-9v30l-17-9z\" fill=\"var(--ia)\"/><rect x=\"9\" y=\"30\" width=\"7\" height=\"7\" fill=\"var(--iy)\"/>",
+  pie: "<circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"var(--ik)\"/><path d=\"M32 32V5A27 27 0 1 1 16.1 53.8z\" fill=\"var(--ia)\"/><rect x=\"27\" y=\"27\" width=\"10\" height=\"10\" fill=\"var(--iy)\"/>",
 };
 
 export default function Icon({ name, size = 64, className = '' }) {

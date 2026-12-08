@@ -1,3 +1,4 @@
+import Icon from '../components/Icons';
 import { EntryBand, PageHead, PageNext, SectionHead, Zebra } from '../components/Parts';
 import { CLIENT_FIELDS, COMPARES, DATA, MOVES_FROM } from '../lib/content';
 
@@ -11,6 +12,7 @@ export default function Data() {
       <section className="data-grid">
         {DATA.map((d, i) => (
           <article key={d.label} className={i === 0 ? 'stat stat-lead' : 'stat'}>
+            <Icon name={d.icon} className="stat-ic" />
             <h2>{d.label}</h2>
             <p className="stat-value">
               {d.value}

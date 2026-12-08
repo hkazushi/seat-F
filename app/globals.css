@@ -4157,3 +4157,90 @@ mark {
     display: none;
   }
 }
+
+/* --- 2026-12-08 先方の修正依頼 --- */
+/* ② トップ「良いことばかり書く求人は〜」: 縦書きと本文のあいだの空白をなくす。本文を 写真｜文章 の2列にして横幅を埋める */
+@media (min-width: 1100px) {
+  .stmt {
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-content: normal;
+    column-gap: clamp(40px, 5vw, 84px);
+  }
+
+  .stmt-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(28px, 3.4vw, 56px);
+    align-content: start;
+  }
+
+  .stmt-body > .photo {
+    grid-column: 1;
+    grid-row: 1 / span 6;
+    margin-bottom: 0;
+  }
+
+  .stmt-body > .photo img {
+    aspect-ratio: auto;
+    min-height: 100%;
+  }
+
+  .stmt-body > :not(.photo) {
+    grid-column: 2;
+  }
+
+  .stmt-body > .stmt-lead {
+    margin-top: 0;
+  }
+}
+
+/* ③ スマホ: 文節ごとの折り返しをやめ、本文を右端まで流す（右側の空白をなくす）。見出しは文節折り返しのまま */
+@media (max-width: 760px) {
+  p {
+    word-break: normal;
+    text-wrap: wrap;
+  }
+}
+
+/* ④ データの数値にイラスト */
+.stat {
+  position: relative;
+}
+
+.stat-ic {
+  position: absolute;
+  top: clamp(14px, 1.8vw, 26px);
+  right: clamp(14px, 1.8vw, 26px);
+  width: clamp(40px, 4.4vw, 64px);
+  height: auto;
+}
+
+.stat-lead .stat-ic {
+  --ia: #fff;
+  --iw: var(--accent);
+  top: 50%;
+  right: var(--gutter);
+  width: clamp(72px, 15vw, 240px);
+  translate: 0 -50%;
+}
+
+@media (min-width: 1100px) {
+  .stmt-body > .stmt-lead {
+    font-size: clamp(18px, 1.5vw, 23px) !important;
+  }
+}
+
+@media (max-width: 760px) {
+  /* マーカーの一文は短いので、文節で折り返す（語の途中で切らない） */
+  p:has(> mark) {
+    word-break: auto-phrase;
+  }
+
+  /* 2列のタイルは幅が狭く、右上だと項目名に重なるので上に置く */
+  .stat:not(.stat-lead) .stat-ic {
+    position: static;
+    display: block;
+    width: 38px;
+    margin-bottom: 8px;
+  }
+}

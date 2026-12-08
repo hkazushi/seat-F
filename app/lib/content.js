@@ -55,15 +55,15 @@ export const NUMBERS = {
 };
 
 export const DATA = [
-  { value: '90', unit: '%以上', label: '未経験で入社した人の割合', note: '異業種からの転職がほとんどです。', tone: 'yellow' },
-  { value: '100', unit: '%', label: '中途入社の割合', note: '全員が別の会社や仕事を経験してから来ています。', tone: 'paper' },
-  { value: '45', unit: '名', label: '従業員数', note: '2023年設立のスタートアップです。', tone: 'cyan' },
-  { value: '28', unit: '歳程度', label: '平均年齢', note: '', tone: 'paper' },
-  { value: '60', unit: '%', label: '女性社員の割合', note: '男女比は4：6。', tone: 'pink' },
-  { value: '128', unit: '日', label: '年間休日', note: '完全週休2日制（土日）、祝日、GW、夏季、年末年始。', tone: 'paper' },
-  { value: '5', unit: '時間／月', label: '平均残業時間', note: '全国平均13時間。基本は定時退社です。', tone: 'yellow' },
-  { value: '90', unit: '%', label: '有給取得率', note: '全国平均72%。', tone: 'paper' },
-  { value: '1', unit: '年', label: '研修の期間（約）', note: '働きながら、自分のペースで学びます。', tone: 'cyan' },
+  { value: '90', unit: '%以上', label: '未経験で入社した人の割合', icon: 'rocket', note: '異業種からの転職がほとんどです。', tone: 'yellow' },
+  { value: '100', unit: '%', label: '中途入社の割合', icon: 'swap', note: '全員が別の会社や仕事を経験してから来ています。', tone: 'paper' },
+  { value: '45', unit: '名', label: '従業員数', icon: 'team', note: '2023年設立のスタートアップです。', tone: 'cyan' },
+  { value: '28', unit: '歳程度', label: '平均年齢', icon: 'person', note: '', tone: 'paper' },
+  { value: '60', unit: '%', label: '女性社員の割合', icon: 'pie', note: '男女比は4：6。', tone: 'pink' },
+  { value: '128', unit: '日', label: '年間休日', icon: 'calendar', note: '完全週休2日制（土日）、祝日、GW、夏季、年末年始。', tone: 'paper' },
+  { value: '5', unit: '時間／月', label: '平均残業時間', icon: 'sunset', note: '全国平均13時間。基本は定時退社です。', tone: 'yellow' },
+  { value: '90', unit: '%', label: '有給取得率', icon: 'suitcase', note: '全国平均72%。', tone: 'paper' },
+  { value: '1', unit: '年', label: '研修の期間（約）', icon: 'pen', note: '働きながら、自分のペースで学びます。', tone: 'cyan' },
 ];
 
 export const MOVES_FROM = ['事務', 'アパレル', '化粧品販売', '営業', 'スポーツ業界', '携帯販売', '教師'];
