@@ -449,7 +449,7 @@ export const MEMBERS = [
     before: '前職：接客業',
     lead: 'ITの経験ゼロで、すごく不安でした。',
     video: '/video/member-ks.mp4',
-    poster: '/img/member-ks.jpg',
+    poster: '/img/member-ks.jpg', photo: '/img/member-ks-photo.jpg',
     qa: [
       ['就職・転職のきっかけは？', '接客業をずっとやっていたんですけど、IT業界で手に職をつけたいと思って、転職を決めました。'],
       ['社内の雰囲気は？', '飲み会とかでもワイワイしているんですけど、しっかりとやることはやる会社だと思います。'],
@@ -462,7 +462,7 @@ export const MEMBERS = [
     before: '前職：IT業界',
     lead: '研修を受けながら、現場で働ける力をつけています。',
     video: '/video/member-th.mp4',
-    poster: '/img/member-th.jpg',
+    poster: '/img/member-th.jpg', photo: '/img/member-th-photo.jpg',
     qa: [
       ['就職・転職のきっかけは？', '前職はIT業界で働いていたんですけれども、なかなか自分がやりたい作業ができなくて、転職をしました。今はシートエフで研修を受けながら働いています。'],
       ['今後の目標は？', '今受けているITスクールを完了させて、現場でしっかりと働けるように、勉強を進めていきたいと思っています。'],
@@ -474,7 +474,7 @@ export const MEMBERS = [
     before: '転職で入社',
     lead: '今の自分に、限界値を決めないでください。',
     video: '/video/member-am.mp4',
-    poster: '/img/member-am.jpg',
+    poster: '/img/member-am.jpg', photo: '/img/member-am-photo.jpg',
     qa: [
       ['就職・転職のきっかけは？', 'もともとITのお仕事をやりたくて、在宅で勉強ができるというのもいいなと思ったので、転職しようと思いました。'],
       ['今後の目標は？', '社内全体のお困りごとなどの相談場所を作りたいと考えています。'],
