@@ -157,7 +157,7 @@ export default function Home() {
         <div className="ppl-list">
           {MEMBERS.map((p) => (
             <Link href={`/members/${p.slug}/`} key={p.slug} className="ppl-item">
-              <img className="ppl-thumb" src={p.poster} alt="" loading="lazy" />
+              <img className="ppl-thumb" src={p.photo || p.poster} alt="" loading="lazy" />
               <p className="ppl-initial">{p.initial}</p>
               <p className="ppl-role">{p.before}</p>
               <p className="ppl-lead">{p.lead}</p>
